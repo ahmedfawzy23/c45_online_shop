@@ -53,4 +53,21 @@ class Session
     {
         session_destroy();
     }
+    public static function setOldValue($key, $value)
+    {
+        if (!isset($_SESSION['old'])) {
+            $_SESSION['old'] = [];
+        }
+        $_SESSION['old'][$key] = $value;
+    }
+    public static function getOldValue($key)
+    {
+        $old = self::get('old');
+        if (isset($old[$key])) {
+            $value = $old[$key];
+            unset($_SESSION['old'][$key]);
+            return $value;
+        }
+        return '';
+    }
 }

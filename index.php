@@ -1,5 +1,6 @@
-<?php include 'inc/header.php';
-include 'App.php';
+<?php
+include 'inc/header.php';
+
 $products = $product->getAll();
 // use Classes\Helpers\Str;
 ?>
@@ -41,9 +42,10 @@ $products = $product->getAll();
                             <p class="text-muted"><?= $product->price; ?> EGP</p>
                             <p class="card-text"><?= Classes\Helpers\Str::limit($product->desc, 300); ?></p>
                             <a href="show.php?id=<?= $product->id; ?>" class="btn btn-primary">Show</a>
-
-                            <a href="edit.php?id=<?= $product->id; ?>" class="btn btn-info">Edit</a>
-                            <a href="handlers/delete.php?id=<?= $product->id; ?>" class="btn btn-danger">Delete</a>
+                            <?php if ($admin->isAdmin()) : ?>
+                                <a href="edit.php?id=<?= $product->id; ?>" class="btn btn-info">Edit</a>
+                                <a href="handlers/delete.php?id=<?= $product->id; ?>" class="btn btn-danger">Delete</a>
+                            <?php endif; ?>
 
                         </div>
                     </div>

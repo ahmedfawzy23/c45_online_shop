@@ -12,6 +12,18 @@ if ($request->isPost() && $request->has('add')) {
     $img = $request->file('img');
     $imgObj = new Img($img);
 
+    $validator->validate('name', $name, ['required', 'string', 'min:3', 'max:100']);
+    $validator->validate('price', $price, ['required', 'number', 'min:1']);
+    $validator->validate('desc', $desc, ['required', 'string', 'min:10']);
+    $validator->validate('img', $img['name'], ['required', 'img']);
+
+    if ($validator->hasErrors()) {
+        $session->set('errors', $validator->getErrors());
+        $session->setOldValue('name', $name);
+        $session->setOldValue('price', $price);
+        $session->setOldValue('desc', $desc);
+        $request->back();
+    }
 
     if ($product->create($name, $price, $desc, $imgObj->newName)) {
         $imgObj->upload('../images');

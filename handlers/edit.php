@@ -28,6 +28,21 @@ if ($request->isPost() && $request->has('edit')) {
         $newName = $imgObj->newName;
     }
 
+    $validator->validate('name', $name, ['required', 'string', 'min:3', 'max:100']);
+    $validator->validate('price', $price, ['required', 'number', 'min:1']);
+    $validator->validate('desc', $desc, ['required', 'string', 'min:10']);
+    if ($img && $img['name']) {
+        $validator->validate('img', $img['name'], ['img']);
+    }
+
+    if ($validator->hasErrors()) {
+        $session->set('errors', $validator->getErrors());
+        $session->setOldValue('name', $name);
+        $session->setOldValue('price', $price);
+        $session->setOldValue('desc', $desc);
+        $request->back();
+    }
+
 
     if ($product->update($id, $name, $price, $desc, $newName)) {
         if ($imgObj) {
